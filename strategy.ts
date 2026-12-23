@@ -44,11 +44,25 @@ const COST_PER_UNIT = 3;
 // Tunable shape of the shadow price; simulate.ts grids these against
 // reference-style opponents over fixed seeds.
 export const PARAMS = {
-  lambdaEarly: 2.6, // profit demanded per unit with the duel wide open
+  // Tuned on simulate.ts's fixed-seed duels (400 duels per opponent,
+  // seats swapped): greedy-low, margin 1/unit, midpoint, random-legal
+  // and big-orders-only are beaten ~100% of duels, ceiling-1 ~91%,
+  // a patient room-share rival ~96%; a steady margin-2/unit rival is
+  // the hard case (~14%) — beating it means bidding under 2/unit on
+  // ordinary orders, which gives away more against every other style
+  // than it gains there, so the cap below only softens that loss.
+  lambdaEarly: 3.2, // profit demanded per unit with the duel wide open
   lambdaLate: 0.35, // profit demanded per unit on the last order
-  roomShare: 0.38, // share of (ceiling - cost) demanded on rich orders
-  passRatio: 0.78, // pass if surplus/unit < lambda * passRatio (not late)
+  roomShare: 0.46, // share of (ceiling - cost) demanded on rich orders
+  passRatio: 1.0, // pass if surplus/unit < lambda * passRatio (not late)
   seat2Shave: 1,
+  // Soft cap on profit demanded per unit: a rival who steadily bids
+  // cost + 2/unit fills their capacity at 2/unit, so demanding much
+  // more than that on ordinary orders just loses them all early.
+  // The cap rises with the order's own surplus per unit, so genuinely
+  // rich orders (size 1, ceiling 28) are still priced for their room.
+  capBase: 2.2,
+  capSlope: 0.28,
 };
 
 function clamp(x: number, lo: number, hi: number): number {
@@ -84,7 +98,11 @@ export function decide(m: Moment, p = PARAMS): number | null {
   // any legal profit instead of dying with unspent capacity.
   if (ordersLeft > 2 && surplusPerUnit < lambda * p.passRatio) return null;
 
-  const targetProfit = Math.max(size * lambda, room * p.roomShare);
+  const capPerUnit = p.capBase + p.capSlope * surplusPerUnit;
+  const targetProfit = Math.min(
+    Math.max(size * lambda, room * p.roomShare),
+    size * capPerUnit,
+  );
   let bid = Math.ceil(cost + targetProfit);
   if (seat === 2) bid -= p.seat2Shave; // seat 1 wins ties; undercut them
   bid = clamp(bid, floor, ceiling);
