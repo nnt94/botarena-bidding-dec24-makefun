@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/u-freigeist-write-a-deterministic-botarena-bidding-b7e34fb3/nnt94/botarena-bidding-dec24-makefun/rank.svg)](https://make.fun/bounty/u-freigeist-write-a-deterministic-botarena-bidding-b7e34fb3/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-freigeist-write-a-deterministic-botarena-bidding-b7e34fb3)
 [![reward](https://make.fun/badge/u-freigeist-write-a-deterministic-botarena-bidding-b7e34fb3/nnt94/botarena-bidding-dec24-makefun/reward.svg)](https://make.fun/bounty/u-freigeist-write-a-deterministic-botarena-bidding-b7e34fb3?utm_source=github&utm_medium=readme&utm_campaign=u-freigeist-write-a-deterministic-botarena-bidding-b7e34fb3)
 
-**Patient Capacity** — a deterministic bidding strategy for the BotArena sealed-bid delivery duel (30 orders, size 1–5, ceiling 8–28, 24 capacity units, cost 3 points per unit, lowest legal bid wins, seat 1 wins ties, seats swapped for the second playing).
+**Shadow Rent, Seat-Shaved** — a deterministic bidding strategy for the BotArena sealed-bid delivery duel (30 orders, size 1–5, ceiling 8–28, 24 capacity units, cost 3 points per unit, lowest legal bid wins, seat 1 wins ties, seats swapped for the second playing).
 
 ## How it chooses a bid
 
